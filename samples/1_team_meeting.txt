@@ -1,0 +1,9 @@
+Weekly project meeting, Monday morning
+Present: Nondumiso, Thabo, Lerato, Sipho
+
+- Client demo moved to next Thursday. Thabo will prepare the slides by Wednesday.
+- Lerato to fix the login bug before the demo, it's urgent.
+- Sipho said he'll look into the hosting costs, no rush.
+- Nondumiso will write the user guide by 15 January.
+- We still need someone to book the meeting room for the demo.
+- Budget approved, nothing to do there.

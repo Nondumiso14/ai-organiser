@@ -9,7 +9,12 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, rela
 
 load_dotenv()
 
-engine = create_engine(os.environ["DATABASE_URL"])
+# Online databases (like Neon) give a URL starting "postgresql://".
+# SQLAlchemy needs to be told to use psycopg, so we fix the start if needed.
+url = os.environ["DATABASE_URL"]
+if url.startswith("postgresql://"):
+    url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+engine = create_engine(url, pool_pre_ping=True)
 
 
 class Base(DeclarativeBase):
@@ -41,6 +46,7 @@ class Task(Base):
     due_text: Mapped[Optional[str]] = mapped_column(String(100))
     priority: Mapped[str] = mapped_column(String(10), default="medium")
     project: Mapped[Optional[str]] = mapped_column(String(100))
+    warning: Mapped[Optional[str]] = mapped_column(Text)
     done: Mapped[bool] = mapped_column(default=False)
 
     note: Mapped[Note] = relationship(back_populates="tasks")

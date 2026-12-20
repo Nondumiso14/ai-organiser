@@ -1,3 +1,4 @@
+
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: #f5f6fa; color: #1f2330; }
 header { padding: 24px 32px 0; }
@@ -38,4 +39,4 @@ select.low { border-color: #a3a3a3; }
 .plan ol { padding-left: 20px; }
 .plan li { margin-bottom: 10px; }
 button.small { padding: 4px 10px; font-size: .85rem; margin-top: 4px; background: #16a34a; }
- 
+.check { margin-top: 4px; font-size: .85rem; color: #92400e; background: #fef3c7; border-radius: 6px; padding: 2px 8px; display: inline-block; }

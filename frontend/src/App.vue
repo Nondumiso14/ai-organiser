@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { addNote, getTasks, updateTask, deleteTask, planDay } from './api.js'
- 
+
 // ---------- state (data the page remembers) ----------
 const title = ref('')
 const notes = ref('')
@@ -11,11 +11,11 @@ const lastResult = ref(null) // summary + tasks from the most recent note
 const tasks = ref([])
 const filter = ref('todo') // todo | overdue | week | done | all
 const sortBy = ref('due') // due | priority
- 
+
 const today = new Date().toISOString().slice(0, 10)
 const inAWeek = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)
 const priorityRank = { high: 0, medium: 1, low: 2 }
- 
+
 // ---------- load and change data ----------
 async function loadTasks() {
   try {
@@ -24,7 +24,7 @@ async function loadTasks() {
     error.value = 'Could not reach the backend. Is uvicorn running? ' + e.message
   }
 }
- 
+
 async function organise() {
   if (!notes.value.trim()) {
     error.value = 'Paste some notes first.'
@@ -43,27 +43,27 @@ async function organise() {
     loading.value = false
   }
 }
- 
+
 async function save(task, changes) {
   Object.assign(task, await updateTask(task.id, changes))
 }
- 
+
 async function remove(task) {
   await deleteTask(task.id)
   tasks.value = tasks.value.filter((t) => t.id !== task.id)
 }
- 
+
 function editOwner(task) {
   const name = window.prompt('Who owns this task?', task.owner || '')
   if (name !== null) save(task, { owner: name.trim() || null })
 }
- 
+
 // ---------- Plan my day (the creative twist) ----------
 const plan = ref(null)
 const planning = ref(false)
 const hours = ref(6)
 const focus = ref('')
- 
+
 async function runPlan() {
   planning.value = true
   error.value = ''
@@ -75,23 +75,23 @@ async function runPlan() {
     planning.value = false
   }
 }
- 
+
 async function finishPlanned(p) {
   const task = tasks.value.find((t) => t.id === p.id)
   if (task) await save(task, { done: true })
   plan.value.top_tasks = plan.value.top_tasks.filter((x) => x.id !== p.id)
 }
- 
+
 // ---------- what to show ----------
 const isOverdue = (t) => !t.done && t.due_date && t.due_date < today
- 
+
 const counts = computed(() => ({
   todo: tasks.value.filter((t) => !t.done).length,
   overdue: tasks.value.filter(isOverdue).length,
   week: tasks.value.filter((t) => !t.done && t.due_date && t.due_date <= inAWeek).length,
   done: tasks.value.filter((t) => t.done).length,
 }))
- 
+
 const visibleTasks = computed(() => {
   let list = tasks.value.filter((t) => {
     if (filter.value === 'todo') return !t.done
@@ -107,22 +107,22 @@ const visibleTasks = computed(() => {
     return (a.due_date || '9999') < (b.due_date || '9999') ? -1 : 1
   })
 })
- 
+
 function dueLabel(t) {
   if (!t.due_date) return 'No date'
   if (t.due_date === today) return 'Today'
   return new Date(t.due_date).toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' })
 }
- 
+
 onMounted(loadTasks)
 </script>
- 
+
 <template>
   <header>
     <h1>🗂️ AI Organiser</h1>
     <p>Paste messy notes. Get a summary and a task list that stays in one place.</p>
   </header>
- 
+
   <!-- TOP: Plan my day -->
   <section class="card plan">
     <div class="plan-head">
@@ -144,7 +144,7 @@ onMounted(loadTasks)
       <p v-if="plan.tip" class="muted">💡 {{ plan.tip }}</p>
     </div>
   </section>
- 
+
   <main>
     <!-- LEFT: paste notes -->
     <section class="card">
@@ -155,7 +155,7 @@ onMounted(loadTasks)
         {{ loading ? 'Reading your notes...' : '✨ Organise my notes' }}
       </button>
       <p v-if="error" class="error">{{ error }}</p>
- 
+
       <div v-if="lastResult" class="result">
         <h3>Summary</h3>
         <p>{{ lastResult.summary }}</p>
@@ -165,11 +165,11 @@ onMounted(loadTasks)
         </p>
       </div>
     </section>
- 
+
     <!-- RIGHT: all tasks from all notes -->
     <section class="card">
       <h2>2. Everything on your plate</h2>
- 
+
       <div class="tabs">
         <button :class="{ active: filter === 'todo' }" @click="filter = 'todo'">To do ({{ counts.todo }})</button>
         <button :class="{ active: filter === 'overdue' }" @click="filter = 'overdue'">Overdue ({{ counts.overdue }})</button>
@@ -177,7 +177,7 @@ onMounted(loadTasks)
         <button :class="{ active: filter === 'done' }" @click="filter = 'done'">Done ({{ counts.done }})</button>
         <button :class="{ active: filter === 'all' }" @click="filter = 'all'">All</button>
       </div>
- 
+
       <label class="muted">
         Sort by
         <select v-model="sortBy">
@@ -185,9 +185,9 @@ onMounted(loadTasks)
           <option value="priority">Priority</option>
         </select>
       </label>
- 
+
       <p v-if="visibleTasks.length === 0" class="muted">Nothing here. 🎉</p>
- 
+
       <ul class="tasks">
         <li v-for="t in visibleTasks" :key="t.id" :class="{ done: t.done }">
           <input type="checkbox" :checked="t.done" @change="save(t, { done: !t.done })" />
@@ -208,6 +208,7 @@ onMounted(loadTasks)
               </select>
               <span class="muted">from "{{ t.note_title }}"</span>
             </div>
+            <div v-if="t.warning" class="check">⚠️ Check: {{ t.warning }}</div>
           </div>
           <button class="link" @click="remove(t)" title="Delete">✕</button>
         </li>
@@ -215,4 +216,4 @@ onMounted(loadTasks)
     </section>
   </main>
 </template>
- 
+

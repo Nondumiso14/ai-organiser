@@ -1,0 +1,4 @@
+Thoughts after the AI workshop:
+Large language models are good at summarising text but can make things up.
+Retrieval helps because the model reads your own documents first.
+It was a really interesting session and the speaker was great.

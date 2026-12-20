@@ -170,3 +170,8 @@ def plan_my_day(plan_in: PlanIn, db: Session = Depends(get_session)):
             seen.add(item.task_id)
             top.append({**task_dicts[item.task_id], "reason": item.reason})
     return {"overview": plan.overview, "tip": plan.tip, "top_tasks": top[:3]}
+
+@app.get("/")
+def home():
+    """A friendly message instead of 'Not Found' at the bare address."""
+    return {"message": "AI Organiser API is running. Open /docs to try it."}

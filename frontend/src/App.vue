@@ -12,8 +12,10 @@ const tasks = ref([])
 const filter = ref('todo') // todo | overdue | week | done | all
 const sortBy = ref('due') // due | priority
 
-const today = new Date().toISOString().slice(0, 10)
-const inAWeek = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)
+// Dates as YYYY-MM-DD in the user's own time zone (toISOString would use UTC)
+const localISO = (d) => d.toLocaleDateString('en-CA')
+const today = localISO(new Date())
+const inAWeek = localISO(new Date(Date.now() + 7 * 864e5))
 const priorityRank = { high: 0, medium: 1, low: 2 }
 
 // ---------- load and change data ----------

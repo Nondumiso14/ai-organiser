@@ -1,7 +1,8 @@
 """ai.py: sends messy notes to Gemini and gets back a summary and action items."""
 import os
 import time
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from typing import Literal, Optional
 
 from dotenv import load_dotenv
@@ -13,6 +14,12 @@ load_dotenv()  # reads GEMINI_API_KEY and GEMINI_MODEL from the .env file
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+# The server runs on UTC time, but "tomorrow" should mean tomorrow in South Africa.
+TIMEZONE = ZoneInfo(os.environ.get("TIMEZONE", "Africa/Johannesburg"))
+
+
+def local_today() -> date:
+    return datetime.now(TIMEZONE).date()
 
 
 def ask_gemini(prompt: str, schema, temperature: float, tries: int = 4):
@@ -85,7 +92,7 @@ NOTES:
 
 
 def analyse_notes(notes: str) -> NoteAnalysis:
-    prompt = PROMPT.format(today=date.today().isoformat(), notes=notes)
+    prompt = PROMPT.format(today=local_today().isoformat(), notes=notes)
     # temperature 0.2 = more consistent, less "creative" answers
     response = ask_gemini(prompt, NoteAnalysis, temperature=0.2)
     return NoteAnalysis.model_validate_json(response.text)
@@ -117,7 +124,7 @@ Only use task ids from the list above. If the list is empty, return no tasks.
 
 
 def plan_day(tasks: list[dict], hours: int = 6, focus: str = "") -> DayPlan:
-    today = date.today()
+    today = local_today()
     task_lines = "\n".join(
         f"{t['id']} | {t['task']} | {t['owner'] or 'Unassigned'} | "
         f"{t['due_date'] or 'no date'} | {t['priority']} | {t['project'] or '-'}"

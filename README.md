@@ -16,7 +16,7 @@ Paste messy notes (meeting notes, a voice-note transcript, a group chat) and the
 
 ## Why I built it this way (my twist)
 
-I am a student at Unisa and I am also busy with job applications. I do write my tasks down, but my problem is that I don't know which ones to do first. That is why I built "Plan my day": it looks at all my open tasks, picks the top 3 for today, and tells me why.
+I am starting Computer Science at Unisa next year, and I am also busy with job applications. I do write my tasks down, but my problem is that I don't know which ones to do first. That is why I built "Plan my day": it looks at all my open tasks, picks the top 3 for today, and tells me why.
 
 ---
 

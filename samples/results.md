@@ -12,7 +12,7 @@
 | Write the user guide | Nondumiso | 2027-01-15 | by 15 January | medium | - |
 | Book the meeting room for the demo | Unassigned | 2026-12-24 | for the demo | high | Nobody agreed to do it. |
 
-**My check:** (write here what the AI got right or wrong)
+**My check:** The login bug and the room booking now have the demo's date, which was missing in round 1. The owners are correct, and the room booking is still Unassigned, with a warning. The slides went from medium to high priority, so results can change between runs.
 
 ## 2_voice_note.txt
 
@@ -26,7 +26,7 @@
 | Update CV and send it to the Innoverse job | Me | 2027-01-08 | the 8th of January | medium | - |
 | Buy a new laptop charger | Me | No date | soonish | medium | - |
 
-**My check:** (write here what the AI got right or wrong)
+**My check:** My tasks now show "Me" instead of Unassigned. "Maybe next week" and "soonish" are kept, and the "I think" doubt is now a warning. The warning only says "I think", so it could be clearer.
 
 ## 3_study_group_chat.txt
 
@@ -39,7 +39,7 @@
 | Do the slides | Kabelo | No date | - | medium | Task depends on a condition: if someone gives me the content |
 | Meet up to practise | Unassigned | No date | at some point | low | Nobody agreed to do it and the time is vague. |
 
-**My check:** (write here what the AI got right or wrong)
+**My check:** Kabelo's slides now have a warning, because they depend on someone giving him the content. Still not perfect: the notes say "before friday", but the due date is Friday itself, 25 December, which is also Christmas Day. The warning on "Meet up to practise" is not really needed.
 
 ## 4_no_tasks.txt
 
@@ -47,5 +47,4 @@
 
 _No action items found._
 
-
-**My check:** (write here what the AI got right or wrong)
+**My check:** Correct. No tasks were invented.
